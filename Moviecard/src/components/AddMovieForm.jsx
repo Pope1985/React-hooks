@@ -7,6 +7,7 @@ const AddMovieForm = ({ onAddMovie }) => {
     description: '',
     posterURL: '',
     rating: 5,
+    trailerLink: '',
   });
 
   const [showForm, setShowForm] = useState(false);
@@ -23,7 +24,7 @@ const AddMovieForm = ({ onAddMovie }) => {
     e.preventDefault();
 
     // Validation
-    if (!formData.title.trim() || !formData.description.trim() || !formData.posterURL.trim()) {
+    if (!formData.title.trim() || !formData.description.trim() || !formData.posterURL.trim() || !formData.trailerLink.trim()) {
       alert('Please fill in all fields');
       return;
     }
@@ -41,6 +42,7 @@ const AddMovieForm = ({ onAddMovie }) => {
       description: '',
       posterURL: '',
       rating: 5,
+      trailerLink: '',
     });
     setShowForm(false);
   };
@@ -90,6 +92,19 @@ const AddMovieForm = ({ onAddMovie }) => {
               name="posterURL"
               placeholder="https://example.com/poster.jpg"
               value={formData.posterURL}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="trailerLink">Trailer Embed Link *</label>
+            <input
+              id="trailerLink"
+              type="url"
+              name="trailerLink"
+              placeholder="https://www.youtube.com/embed/VIDEO_ID"
+              value={formData.trailerLink}
               onChange={handleChange}
               required
             />
